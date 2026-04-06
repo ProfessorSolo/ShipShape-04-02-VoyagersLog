@@ -1,0 +1,23 @@
+{
+  "name": "voyagers-log-api",
+  "version": "1.0.0",
+  "description": "Express API for the Voyager's Log application",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "Joshua Solomon",
+  "license": "ShipShape Learner License 1.0 (ShipShape-LEARN-1.0)",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-mongo": "^6.0.0",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "mongoose": "^9.4.1",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0"
+  }
+}

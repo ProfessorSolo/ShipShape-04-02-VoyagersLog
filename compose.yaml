@@ -1,0 +1,25 @@
+services:
+  db:
+    image: mongo:8.0
+    container_name: voyagers-log-db
+    ports:
+      - '27017:27017'
+    volumes:
+      - voyagers_log_data:/data/db
+
+  api:
+    build: ./server
+    container_name: voyagers-log-api
+    ports:
+      - '3000:3000'
+    depends_on:
+      - db
+    environment:
+      MONGO_URI: ${MONGO_URI}
+      PORT: ${PORT}
+      SESSION_SECRET: ${SESSION_SECRET}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+
+volumes:
+  voyagers_log_data:
