@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const session = require('express-session');
 const { MongoStore } = require('connect-mongo');
 const passport = require('./config/passport');
+const path = require('path');
 
 const Log = require('./models/Log');
 const User = require('./models/User');
@@ -194,6 +195,16 @@ async function seedAdminUser() {
   } catch (error) {
     console.error('Error seeding admin user:', error);
   }
+}
+
+if (process.env.NODE_ENV === 'production') {
+  const distPath = path.join(__dirname, '../client/dist');
+
+  app.use(express.static(distPath));
+
+  app.get('/{*splat}', (req, res) => {
+    res.sendFile(path.join(distPath, 'index.html'));
+  });
 }
 
 app.listen(PORT, () => {
