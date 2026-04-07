@@ -21,7 +21,7 @@ app.innerHTML = `
       <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
         <div>
           <p class="text-cyan-400 uppercase tracking-[0.35em] text-xs">Deep Space Dispatch</p>
-          <h1 class="text-2xl font-bold">Voyager's Log</h1>
+          <h1 class="text-2xl font-bold">Voyagers Log</h1>
         </div>
 
         <div class="flex items-center gap-3">
